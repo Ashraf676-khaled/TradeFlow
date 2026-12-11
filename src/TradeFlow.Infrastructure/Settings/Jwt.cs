@@ -1,4 +1,4 @@
-﻿  public class Jwt
+﻿  public sealed class Jwt
   {
     public string Secret { get; set; } = string.Empty;
     public string Issuer { get; set; } = string.Empty;

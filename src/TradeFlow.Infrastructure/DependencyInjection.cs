@@ -48,8 +48,7 @@ public static class DependencyInjection
 
       options.UseSqlServer(
           connectionString,
-          sqlServer => sqlServer.MigrationsAssembly("TradeFlow.Infrastructure.SqlServerMigrations"));
-
+          sqlServer => sqlServer.MigrationsAssembly(typeof(AppDbContext).Assembly.GetName().Name));
       options.AddInterceptors(
           sp.GetRequiredService<AuditableEntityInterceptor>(),
           sp.GetRequiredService<DispatchDomainEventsInterceptor>());
